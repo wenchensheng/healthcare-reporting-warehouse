@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healthcare Reporting Warehouse | Chensheng Wen</title>
+  <meta name="description" content="Synthetic hospital reporting warehouse: relational source layer, SQL ETL into a star schema, validation tests, and 10 documented healthcare reports.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231e3a8a%22/%3E%3Cpath d=%22M7 3h2v4h4v2H9v4H7V9H3V7h4z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio project · Chensheng Wen</p>
+      <h1>Healthcare Reporting Warehouse</h1>
+      <p class="lede">A synthetic hospital system modeled the way clinical reporting teams work: a normalized source layer, SQL ETL into a star schema, automated validation, and 10 documented reports.</p>
+      <p class="disclaimer" role="note"><strong>Independent educational model.</strong> All data is synthetic. Table and column names are invented and are not Epic's schema; not affiliated with or endorsed by Epic Systems Corporation.</p>
+      <p class="links"><a href="https://github.com/wenchensheng/healthcare-reporting-warehouse">View code on GitHub</a></p>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <div class="wrap tabs-inner">
+        <a href="#overview" data-tab="overview">Overview</a>
+        <a href="#reports" data-tab="reports">Reports</a>
+        <a href="#dictionary" data-tab="dictionary">Data dictionary</a>
+        <a href="#erd" data-tab="erd">ERD</a>
+        <a href="#quality" data-tab="quality">Data quality</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="tab-overview" class="tab" aria-labelledby="h-overview">
+      <h2 id="h-overview" class="visually-hidden">Overview</h2>
+      <div id="kpis" class="kpis"></div>
+      <h3>Architecture</h3>
+      <div class="flow" aria-label="Architecture: source layer to ETL to star schema to reports">
+        <div class="flow-step"><span class="flow-n">1</span><b>Source layer</b><small>Clarity-like normalized tables in SQLite, generated with a fixed seed. 13 tables, planted data-quality defects.</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step"><span class="flow-n">2</span><b>SQL ETL</b><small>10 ordered SQL scripts run by Python. Dedupe, quarantine, unknown members, surrogate keys, load audit.</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step"><span class="flow-n">3</span><b>Star schema</b><small>Caboodle-like dimensional layer: 6 conformed dimensions (patient is SCD type 2) and 3 facts with documented grain.</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step"><span class="flow-n">4</span><b>Validate + report</b><small>6 validation queries run as tests, then 10 report queries saved as CSV and published here.</small></div>
+      </div>
+      <h3>Report index</h3>
+      <div id="report-index" class="report-index"></div>
+    </section>
+
+    <section id="tab-reports" class="tab" hidden aria-labelledby="h-reports">
+      <h2 id="h-reports">Report gallery</h2>
+      <p class="hint">Each report shows the business question, grain, definitions, the result, and the exact SQL that produced it.</p>
+      <div id="report-chips" class="chips" role="toolbar" aria-label="Jump to report"></div>
+      <div id="report-cards"></div>
+    </section>
+
+    <section id="tab-dictionary" class="tab" hidden aria-labelledby="h-dictionary">
+      <h2 id="h-dictionary">Data dictionary</h2>
+      <div class="search-row">
+        <input id="dict-search" type="search" placeholder="Search tables and columns, e.g. readmit, payer, grain" aria-label="Search the data dictionary" autocomplete="off">
+        <div id="layer-chips" class="chips" role="group" aria-label="Filter by layer"></div>
+      </div>
+      <p id="dict-count" class="hint" aria-live="polite"></p>
+      <div id="dict-results"></div>
+    </section>
+
+    <section id="tab-erd" class="tab" hidden aria-labelledby="h-erd">
+      <h2 id="h-erd">Star schema ERD</h2>
+      <p class="hint">Three facts share six conformed dimensions. Dashed lines link facts to facts. PK = surrogate key, NK = natural key, FK = foreign key, DD = degenerate dimension, # = measure. <a href="assets/erd.svg">Open full size</a>.</p>
+      <div class="erd-frame"><img src="assets/erd.svg" alt="Entity relationship diagram of the star schema" id="erd-img"></div>
+    </section>
+
+    <section id="tab-quality" class="tab" hidden aria-labelledby="h-quality">
+      <h2 id="h-quality">Data quality</h2>
+      <h3>Validation checks</h3>
+      <div id="checks"></div>
+      <h3>Load audit (latest run)</h3>
+      <div id="audit" class="table-wrap"></div>
+      <h3>Quarantined and defaulted rows</h3>
+      <p class="hint">Defects planted in the synthetic source on purpose, and what the ETL did with each one.</p>
+      <div id="dq" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>Built by Chensheng Wen with SQL (SQLite), Python, and plain HTML/JS. Synthetic data only. ICD-10-CM and CPT-style codes are used as public reference codes; RVU-like weights are illustrative.</p>
+  </footer>
+
+  <script src="data/site_data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

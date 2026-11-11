@@ -1,0 +1,244 @@
+{
+  "warehouse": {
+    "patients": 5000,
+    "patients_with_history": 790,
+    "encounters": 33523,
+    "appointments": 31600,
+    "billing_txns": 119873,
+    "encounters_by_type": {
+      "Outpatient": 20281,
+      "Emergency": 6271,
+      "Virtual": 5181,
+      "Inpatient": 1790
+    },
+    "dq_exceptions": [
+      {
+        "source_table": "src_appointment",
+        "rule_name": "orphan_provider",
+        "action_taken": "Defaulted to unknown member",
+        "rows": 5
+      },
+      {
+        "source_table": "src_billing_txn",
+        "rule_name": "null_amount",
+        "action_taken": "Rejected",
+        "rows": 7
+      },
+      {
+        "source_table": "src_encounter",
+        "rule_name": "duplicate_row",
+        "action_taken": "Rejected",
+        "rows": 6
+      },
+      {
+        "source_table": "src_encounter",
+        "rule_name": "end_before_start",
+        "action_taken": "Rejected",
+        "rows": 4
+      },
+      {
+        "source_table": "src_patient_history",
+        "rule_name": "duplicate_row",
+        "action_taken": "Rejected",
+        "rows": 2
+      }
+    ],
+    "no_show_in_person_pct": 14.1,
+    "no_show_virtual_pct": 5.6,
+    "ed_median_admitted_h": 7.5,
+    "ed_median_discharged_h": 3.8
+  },
+  "reports": {
+    "readmit_rate_pct": 14.3,
+    "readmit_index_discharges": 1641,
+    "readmit_hf_pct": 22.1,
+    "readmit_non_hf_pct": 11.3,
+    "tna_proxy_avg_days": {
+      "Behavioral Health Clinic": 5.4,
+      "Diabetes & Endocrine Clinic": 7.6,
+      "Harbor Point Primary Care": 3.0,
+      "Heart & Vascular Clinic": 7.6,
+      "Lakeside Internal Medicine": 6.9,
+      "Maple Street Family Medicine": 3.3
+    },
+    "no_show_rate_by_clinic_pct": {
+      "Behavioral Health Clinic": 9.3,
+      "Diabetes & Endocrine Clinic": 13.6,
+      "Harbor Point Primary Care": 11.1,
+      "Heart & Vascular Clinic": 12.3,
+      "Lakeside Internal Medicine": 15.9,
+      "Maple Street Family Medicine": 11.8
+    },
+    "denial_rate_by_payer_pct": {
+      "Commercial - Birch HMO": 13.9,
+      "Medicaid Managed Care - Dogwood": 12.6,
+      "Medicare Advantage - Cedar Plan": 10.4,
+      "Commercial - Alder PPO": 8.3,
+      "Medicare Fee-for-Service": 5.3
+    },
+    "top_denial_reason_by_payer": {
+      "Commercial - Birch HMO": "Prior authorization missing",
+      "Medicaid Managed Care - Dogwood": "Prior authorization missing",
+      "Medicare Advantage - Cedar Plan": "Prior authorization missing",
+      "Commercial - Alder PPO": "Prior authorization missing",
+      "Medicare Fee-for-Service": "Coding or modifier error"
+    },
+    "denied_charges_total": 4896946,
+    "occupancy_pct_by_unit": {
+      "Cardiac Step-Down Unit": 56.0,
+      "Intensive Care Unit": 61.9,
+      "Medical-Surgical Unit 4 West": 54.7
+    },
+    "nights_over_capacity_by_unit": {
+      "Cardiac Step-Down Unit": 36,
+      "Intensive Care Unit": 75,
+      "Medical-Surgical Unit 4 West": 22
+    },
+    "virtual_pct_2025H2": {
+      "Behavioral Health Clinic": 54.8,
+      "Diabetes & Endocrine Clinic": 19.5,
+      "Harbor Point Primary Care": 22.6,
+      "Heart & Vascular Clinic": 14.1,
+      "Lakeside Internal Medicine": 15.0,
+      "Maple Street Family Medicine": 19.8
+    },
+    "ar_open_balance": 4350840,
+    "ar_over_120_pct": 32.3,
+    "ar_self_pay_over_120_pct": 58.2,
+    "primary_care_wrvu_spread_pct": [
+      86.0,
+      126.0
+    ],
+    "top_dx": "I10 Essential hypertension (5,122 encounters)"
+  },
+  "validations": [
+    {
+      "check": "Row-count reconciliation, source vs warehouse",
+      "file": "v01_rowcount_reconciliation.sql",
+      "passed": true,
+      "failures": 0
+    },
+    {
+      "check": "Orphan foreign keys in fact tables",
+      "file": "v02_orphan_keys.sql",
+      "passed": true,
+      "failures": 0
+    },
+    {
+      "check": "Duplicate natural keys",
+      "file": "v03_duplicates.sql",
+      "passed": true,
+      "failures": 0
+    },
+    {
+      "check": "SCD type 2 integrity on dim_patient",
+      "file": "v04_scd2_integrity.sql",
+      "passed": true,
+      "failures": 0
+    },
+    {
+      "check": "Dollar reconciliation, source vs warehouse",
+      "file": "v05_amount_reconciliation.sql",
+      "passed": true,
+      "failures": 0
+    },
+    {
+      "check": "Business-rule sanity",
+      "file": "v06_business_rules.sql",
+      "passed": true,
+      "failures": 0
+    }
+  ],
+  "load_audit": [
+    {
+      "step_name": "setup",
+      "target_table": "etl_dq_exception",
+      "source_table": "(none)",
+      "source_rows": null,
+      "rows_loaded": 0,
+      "rows_rejected": 0,
+      "status": "OK"
+    },
+    {
+      "step_name": "dim_date",
+      "target_table": "dim_date",
+      "source_table": "(generated)",
+      "source_rows": null,
+      "rows_loaded": 1461,
+      "rows_rejected": 0,
+      "status": "OK"
+    },
+    {
+      "step_name": "dim_department",
+      "target_table": "dim_department",
+      "source_table": "src_department",
+      "source_rows": 10,
+      "rows_loaded": 10,
+      "rows_rejected": 0,
+      "status": "OK"
+    },
+    {
+      "step_name": "dim_provider",
+      "target_table": "dim_provider",
+      "source_table": "src_provider",
+      "source_rows": 46,
+      "rows_loaded": 46,
+      "rows_rejected": 0,
+      "status": "OK"
+    },
+    {
+      "step_name": "dim_payer",
+      "target_table": "dim_payer",
+      "source_table": "src_payer",
+      "source_rows": 6,
+      "rows_loaded": 6,
+      "rows_rejected": 0,
+      "status": "OK"
+    },
+    {
+      "step_name": "dim_diagnosis",
+      "target_table": "dim_diagnosis",
+      "source_table": "src_diagnosis_code",
+      "source_rows": 24,
+      "rows_loaded": 24,
+      "rows_rejected": 0,
+      "status": "OK"
+    },
+    {
+      "step_name": "dim_patient (SCD type 2)",
+      "target_table": "dim_patient",
+      "source_table": "src_patient_history",
+      "source_rows": 5792,
+      "rows_loaded": 5790,
+      "rows_rejected": 2,
+      "status": "OK"
+    },
+    {
+      "step_name": "fact_encounter",
+      "target_table": "fact_encounter",
+      "source_table": "src_encounter",
+      "source_rows": 33533,
+      "rows_loaded": 33523,
+      "rows_rejected": 10,
+      "status": "OK"
+    },
+    {
+      "step_name": "fact_appointment",
+      "target_table": "fact_appointment",
+      "source_table": "src_appointment",
+      "source_rows": 31600,
+      "rows_loaded": 31600,
+      "rows_rejected": 0,
+      "status": "OK"
+    },
+    {
+      "step_name": "fact_billing_txn",
+      "target_table": "fact_billing_txn",
+      "source_table": "src_billing_txn",
+      "source_rows": 119880,
+      "rows_loaded": 119873,
+      "rows_rejected": 7,
+      "status": "OK"
+    }
+  ]
+}

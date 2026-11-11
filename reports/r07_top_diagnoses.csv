@@ -1,0 +1,16 @@
+dx_code,dx_name,dx_group,total_encounters,inpatient,emergency,outpatient,virtual,unique_patients
+I10,Essential hypertension,Circulatory,5122,0,0,4150,972,3157
+Z00.00,Adult general medical exam,Preventive,3330,0,0,2662,668,2399
+J06.9,Acute upper respiratory infection,Respiratory,3315,0,740,2080,495,2418
+E11.9,Type 2 diabetes without complications,Endocrine,3301,0,0,2705,596,2397
+E78.5,"Hyperlipidemia, unspecified",Endocrine,2662,0,0,2126,536,2056
+M54.50,"Low back pain, unspecified",Musculoskeletal,2209,0,0,1751,458,1792
+I50.9,"Heart failure, unspecified",Circulatory,1785,488,506,681,110,1174
+F41.1,Generalized anxiety disorder,Behavioral,1617,0,0,1122,495,1299
+R07.9,"Chest pain, unspecified",Symptoms,1122,0,1122,0,0,981
+E03.9,"Hypothyroidism, unspecified",Endocrine,1089,0,0,897,192,962
+R10.9,"Abdominal pain, unspecified",Symptoms,1078,0,1078,0,0,949
+I25.10,Coronary artery disease,Circulatory,847,0,0,733,114,680
+I48.91,"Atrial fibrillation, unspecified",Circulatory,807,133,0,583,91,648
+S93.401A,"Ankle sprain, initial encounter",Injury,746,0,746,0,0,674
+F32.9,"Major depressive disorder, single episode",Behavioral,672,0,0,331,341,455

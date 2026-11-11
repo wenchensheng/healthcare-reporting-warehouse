@@ -1,0 +1,36 @@
+payer_name,financial_class,denial_reason,denials,adjudicated_claims,reason_denial_rate_pct,payer_denial_rate_pct,denied_charges
+Commercial - Birch HMO,Commercial,Prior authorization missing,126,3348,3.76,13.9,275451.0
+Commercial - Birch HMO,Commercial,Coverage not active on date of service,93,3348,2.78,13.9,166254.0
+Commercial - Birch HMO,Commercial,Coding or modifier error,75,3348,2.24,13.9,101909.0
+Commercial - Birch HMO,Commercial,Medical necessity not supported,62,3348,1.85,13.9,55928.0
+Commercial - Birch HMO,Commercial,Duplicate claim,53,3348,1.58,13.9,120496.0
+Commercial - Birch HMO,Commercial,Timely filing limit exceeded,33,3348,0.99,13.9,20097.0
+Commercial - Birch HMO,Commercial,Service not covered for this visit type,22,3348,0.66,13.9,5347.0
+Medicaid Managed Care - Dogwood,Medicaid,Prior authorization missing,145,4533,3.2,12.6,205845.0
+Medicaid Managed Care - Dogwood,Medicaid,Coverage not active on date of service,128,4533,2.82,12.6,195086.0
+Medicaid Managed Care - Dogwood,Medicaid,Coding or modifier error,102,4533,2.25,12.6,151551.0
+Medicaid Managed Care - Dogwood,Medicaid,Medical necessity not supported,83,4533,1.83,12.6,167373.0
+Medicaid Managed Care - Dogwood,Medicaid,Duplicate claim,62,4533,1.37,12.6,94268.0
+Medicaid Managed Care - Dogwood,Medicaid,Timely filing limit exceeded,34,4533,0.75,12.6,77015.0
+Medicaid Managed Care - Dogwood,Medicaid,Service not covered for this visit type,18,4533,0.4,12.6,4455.0
+Medicare Advantage - Cedar Plan,Medicare,Prior authorization missing,188,7856,2.39,10.4,538975.0
+Medicare Advantage - Cedar Plan,Medicare,Coding or modifier error,173,7856,2.2,10.4,285417.0
+Medicare Advantage - Cedar Plan,Medicare,Coverage not active on date of service,164,7856,2.09,10.4,322682.0
+Medicare Advantage - Cedar Plan,Medicare,Medical necessity not supported,134,7856,1.71,10.4,459208.0
+Medicare Advantage - Cedar Plan,Medicare,Duplicate claim,96,7856,1.22,10.4,86465.0
+Medicare Advantage - Cedar Plan,Medicare,Service not covered for this visit type,32,7856,0.41,10.4,7196.0
+Medicare Advantage - Cedar Plan,Medicare,Timely filing limit exceeded,31,7856,0.39,10.4,37326.0
+Commercial - Alder PPO,Commercial,Prior authorization missing,91,4800,1.9,8.3,66391.0
+Commercial - Alder PPO,Commercial,Coverage not active on date of service,83,4800,1.73,8.3,87148.0
+Commercial - Alder PPO,Commercial,Coding or modifier error,78,4800,1.63,8.3,50231.0
+Commercial - Alder PPO,Commercial,Medical necessity not supported,52,4800,1.08,8.3,104952.0
+Commercial - Alder PPO,Commercial,Duplicate claim,46,4800,0.96,8.3,30830.0
+Commercial - Alder PPO,Commercial,Timely filing limit exceeded,26,4800,0.54,8.3,9573.0
+Commercial - Alder PPO,Commercial,Service not covered for this visit type,20,4800,0.42,8.3,3861.0
+Medicare Fee-for-Service,Medicare,Coding or modifier error,147,9916,1.48,5.3,371445.0
+Medicare Fee-for-Service,Medicare,Medical necessity not supported,120,9916,1.21,5.3,278875.0
+Medicare Fee-for-Service,Medicare,Duplicate claim,88,9916,0.89,5.3,170264.0
+Medicare Fee-for-Service,Medicare,Coverage not active on date of service,60,9916,0.61,5.3,151659.0
+Medicare Fee-for-Service,Medicare,Timely filing limit exceeded,48,9916,0.48,5.3,149585.0
+Medicare Fee-for-Service,Medicare,Service not covered for this visit type,36,9916,0.36,5.3,8688.0
+Medicare Fee-for-Service,Medicare,Prior authorization missing,30,9916,0.3,5.3,35100.0

@@ -1,0 +1,19 @@
+department_name,care_modality,kept_or_missed,no_shows,no_show_rate_pct,avg_lead_days_no_shows,avg_lead_days_completed
+Behavioral Health Clinic,in_person,667,88,13.2,24.5,16.5
+Behavioral Health Clinic,video,620,34,5.5,8.2,4.7
+Behavioral Health Clinic,audio,58,3,5.2,3.3,5.1
+Diabetes & Endocrine Clinic,in_person,1261,193,15.3,39.2,28.5
+Diabetes & Endocrine Clinic,video,194,7,3.6,9.1,8.0
+Diabetes & Endocrine Clinic,audio,71,8,11.3,11.1,8.9
+Harbor Point Primary Care,in_person,7741,977,12.6,13.6,10.5
+Harbor Point Primary Care,video,1505,75,5.0,3.7,2.9
+Harbor Point Primary Care,audio,428,19,4.4,3.7,2.9
+Heart & Vascular Clinic,in_person,2770,371,13.4,33.9,25.2
+Heart & Vascular Clinic,video,246,12,4.9,11.1,7.9
+Heart & Vascular Clinic,audio,136,4,2.9,9.0,7.2
+Lakeside Internal Medicine,in_person,5235,894,17.1,29.9,23.5
+Lakeside Internal Medicine,video,624,58,9.3,9.9,6.6
+Lakeside Internal Medicine,audio,247,19,7.7,9.5,7.3
+Maple Street Family Medicine,in_person,5924,794,13.4,15.4,12.7
+Maple Street Family Medicine,video,1050,51,4.9,3.6,3.6
+Maple Street Family Medicine,audio,307,15,4.9,5.4,3.2

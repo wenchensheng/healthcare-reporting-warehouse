@@ -1,0 +1,29 @@
+provider_name,provider_type,specialty,fte,billed_visits,visits_per_clinic_day,wrvu,wrvu_per_fte,specialty_median_wrvu_per_fte,pct_of_specialty_median
+"Zielinski, B. (PA)",PA,Primary Care,1.0,877,3.7,1557.0,1557.0,1233.0,126.0
+"Jaramillo, M. (DO)",DO,Primary Care,1.0,842,3.6,1530.0,1530.0,1233.0,124.0
+"Delacroix, S. (DO)",DO,Primary Care,0.6,515,2.5,906.0,1509.0,1233.0,122.0
+"Moreau, J. (DO)",DO,Primary Care,0.6,504,2.3,904.0,1507.0,1233.0,122.0
+"Mbeki, T. (MD)",MD,Primary Care,0.8,657,2.9,1186.0,1483.0,1233.0,120.0
+"Yilmaz, D. (DO)",DO,Primary Care,1.0,850,3.6,1475.0,1475.0,1233.0,120.0
+"Pellegrini, L. (MD)",MD,Primary Care,0.9,615,2.7,1119.0,1243.0,1233.0,101.0
+"Thorne, B. (NP)",NP,Primary Care,1.0,697,3.1,1241.0,1241.0,1233.0,101.0
+"Ibarra, P. (PA)",PA,Primary Care,0.8,544,2.6,979.0,1224.0,1233.0,99.0
+"Dorsey, L. (MD)",MD,Primary Care,1.0,664,2.9,1194.0,1194.0,1233.0,97.0
+"Petrov, G. (MD)",MD,Primary Care,1.0,650,2.9,1175.0,1175.0,1233.0,95.0
+"Whitlock, M. (PA)",PA,Primary Care,1.0,635,2.8,1147.0,1147.0,1233.0,93.0
+"Sato, T. (DO)",DO,Primary Care,0.6,364,2.0,657.0,1095.0,1233.0,89.0
+"Kowalski, J. (MD)",MD,Primary Care,1.0,597,2.7,1069.0,1069.0,1233.0,87.0
+"Cordero, M. (MD)",MD,Primary Care,0.6,360,1.9,640.0,1067.0,1233.0,87.0
+"Vasquez, S. (MD)",MD,Primary Care,1.0,594,2.7,1059.0,1059.0,1233.0,86.0
+"Esposito, W. (MD)",MD,Cardiology,0.9,368,2.0,665.0,739.0,705.0,105.0
+"Iverson, A. (MD)",MD,Cardiology,1.0,402,2.1,730.0,730.0,705.0,104.0
+"Tavares, D. (DO)",DO,Cardiology,1.0,381,1.9,679.0,679.0,705.0,96.0
+"Abara, J. (DO)",DO,Cardiology,0.6,211,1.6,387.0,645.0,705.0,92.0
+"Oyelaran, G. (NP)",NP,Endocrinology,1.0,254,1.7,447.0,447.0,437.0,102.0
+"Farouk, G. (MD)",MD,Endocrinology,0.9,214,1.6,393.0,437.0,437.0,100.0
+"Navarro, J. (NP)",NP,Endocrinology,1.0,231,1.6,407.0,407.0,437.0,93.0
+"Okafor, S. (NP)",NP,Behavioral Health,0.8,100,1.3,176.0,220.0,214.0,103.0
+"Lindqvist, R. (MD)",MD,Behavioral Health,1.0,123,1.2,216.0,216.0,214.0,101.0
+"Hsu, G. (LCSW)",LCSW,Behavioral Health,1.0,120,1.3,214.0,214.0,214.0,100.0
+"Xavier, S. (LCSW)",LCSW,Behavioral Health,1.0,114,1.3,208.0,208.0,214.0,97.0
+"Holloway, D. (LCSW)",LCSW,Behavioral Health,1.0,108,1.3,190.0,190.0,214.0,89.0

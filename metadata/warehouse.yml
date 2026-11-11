@@ -1,0 +1,355 @@
+# Data dictionary metadata. hrw/dictionary.py turns this into docs/data_dictionary.md and
+# docs/data/dictionary.json, and tests/test_dictionary.py fails if it drifts from the real tables.
+# Column types come from the built databases; this file holds meaning, roles, and lineage.
+model:
+  name: Healthcare Reporting Warehouse
+  note: >-
+    Independent educational model with invented table and column names. It is not Epic's schema
+    and is not affiliated with or endorsed by Epic Systems Corporation. All data is synthetic.
+
+tables:
+  # ------------------------------------------------------------------ source layer
+  - name: src_patient
+    layer: source
+    grain: One row per patient (current values).
+    description: Synthetic patient registry. No names, addresses, or contact details exist anywhere in the model.
+    columns:
+      - {name: pat_id, role: NK, description: Synthetic patient identifier.}
+      - {name: birth_date, description: Synthetic date of birth.}
+      - {name: sex, description: "F, M, or X."}
+      - {name: region_type, description: Current Urban / Suburban / Rural classification.}
+      - {name: payer_id, description: Current primary coverage.}
+      - {name: registered_on, description: Date the patient was first registered.}
+  - name: src_patient_history
+    layer: source
+    grain: One row per change to a tracked patient attribute.
+    description: Change log that feeds the type 2 patient dimension. Contains 2 planted exact-duplicate rows.
+    columns:
+      - {name: pat_id, role: NK, description: Patient identifier.}
+      - {name: effective_on, description: Date the values on this row took effect.}
+      - {name: region_type, description: Urban / Suburban / Rural as of effective_on.}
+      - {name: payer_id, description: Primary coverage as of effective_on.}
+      - {name: change_reason, description: "Registration, Coverage change, or Address change."}
+  - name: src_department
+    layer: source
+    grain: One row per department.
+    description: Clinics, the Emergency Department, and inpatient units of one fictional health system.
+    columns:
+      - {name: dept_id, role: NK, description: Department identifier.}
+      - {name: dept_name, description: Display name.}
+      - {name: specialty, description: Clinical specialty.}
+      - {name: care_setting, description: "Clinic, Emergency, or Inpatient Unit."}
+      - {name: campus_name, description: Physical location.}
+      - {name: staffed_beds, description: Staffed beds (inpatient units only).}
+  - name: src_provider
+    layer: source
+    grain: One row per provider.
+    description: Synthetic clinicians with invented names.
+    columns:
+      - {name: prov_id, role: NK, description: Provider identifier.}
+      - {name: prov_name, description: Invented display name.}
+      - {name: prov_type, description: "Credential: MD, DO, NP, PA, or LCSW."}
+      - {name: specialty, description: Clinical specialty.}
+      - {name: home_dept_id, description: Department the provider mainly works in.}
+      - {name: fte, description: Clinical full-time equivalent (1.0 = full time).}
+  - name: src_payer
+    layer: source
+    grain: One row per payer plan.
+    description: Fictional insurance plans grouped into financial classes.
+    columns:
+      - {name: payer_id, role: NK, description: Payer identifier.}
+      - {name: payer_name, description: Fictional plan name.}
+      - {name: financial_class, description: "Medicare, Medicaid, Commercial, or Self-Pay."}
+  - name: src_encounter
+    layer: source
+    grain: One row per encounter, before cleansing.
+    description: Inpatient stays, ED visits, office visits, and virtual visits. Contains 6 planted duplicate rows and 4 rows whose end time precedes the start time.
+    columns:
+      - {name: enc_id, role: NK, description: Encounter identifier (not unique in the raw feed).}
+      - {name: pat_id, description: Patient.}
+      - {name: enc_type, description: "Inpatient, Emergency, Outpatient, or Virtual."}
+      - {name: modality, description: "in_person, video, or audio."}
+      - {name: dept_id, description: Department or unit.}
+      - {name: prov_id, description: Attending or visit provider.}
+      - {name: payer_id, description: Coverage on the encounter date.}
+      - {name: start_dttm, description: Arrival, admission, or visit start.}
+      - {name: end_dttm, description: Departure, discharge, or visit end. NULL while still in house.}
+      - {name: admit_source, description: "Inpatient only: ED, Direct, or Elective."}
+      - {name: disposition, description: Where the patient went at the end of the encounter.}
+      - {name: from_ed_enc_id, description: ED encounter that led to this inpatient stay.}
+      - {name: appt_id, description: Appointment that produced this visit.}
+  - name: src_appointment
+    layer: source
+    grain: One row per scheduled appointment.
+    description: Clinic schedule with final status. Contains 5 planted orphaned provider references.
+    columns:
+      - {name: appt_id, role: NK, description: Appointment identifier.}
+      - {name: pat_id, description: Patient.}
+      - {name: prov_id, description: Scheduled provider.}
+      - {name: dept_id, description: Clinic.}
+      - {name: booked_dttm, description: When the appointment was made.}
+      - {name: appt_dttm, description: Scheduled start.}
+      - {name: visit_type, description: New or Return.}
+      - {name: modality, description: "in_person, video, or audio."}
+      - {name: appt_status, description: "Completed, No Show, or Cancelled."}
+  - name: src_diagnosis_code
+    layer: source
+    grain: One row per diagnosis code.
+    description: The public ICD-10-CM codes used in the synthetic data.
+    columns:
+      - {name: dx_code, role: NK, description: ICD-10-CM code.}
+      - {name: dx_name, description: Short description.}
+      - {name: dx_group, description: Body-system grouping.}
+  - name: src_encounter_dx
+    layer: source
+    grain: One row per diagnosis on an encounter.
+    description: Encounter diagnoses in coded sequence.
+    columns:
+      - {name: enc_id, description: Encounter.}
+      - {name: dx_seq, description: Sequence; 1 is the primary diagnosis.}
+      - {name: dx_code, description: ICD-10-CM code.}
+  - name: src_order
+    layer: source
+    grain: One row per order.
+    description: Lab, imaging, and medication orders placed during encounters.
+    columns:
+      - {name: order_id, role: NK, description: Order identifier.}
+      - {name: enc_id, description: Encounter.}
+      - {name: order_type, description: "Lab, Imaging, or Medication."}
+      - {name: order_name, description: What was ordered.}
+      - {name: ordered_dttm, description: When it was ordered.}
+      - {name: order_status, description: Completed or Cancelled.}
+  - name: src_denial_reason
+    layer: source
+    grain: One row per denial reason.
+    description: Invented denial reason codes grouped by root-cause area.
+    columns:
+      - {name: reason_code, role: NK, description: Invented reason code (DR01-DR07).}
+      - {name: reason_name, description: Plain-language reason.}
+      - {name: reason_group, description: "Front end, Clinical, Coding, or Administrative."}
+  - name: src_billing_account
+    layer: source
+    grain: One row per hospital billing account (one per billable encounter).
+    description: Billing account header linking an encounter to its payer.
+    columns:
+      - {name: acct_id, role: NK, description: Billing account identifier.}
+      - {name: pat_id, description: Patient.}
+      - {name: enc_id, description: Encounter being billed.}
+      - {name: payer_id, description: Primary payer on the account.}
+      - {name: service_date, description: Visit date or discharge date.}
+      - {name: acct_class, description: "Inpatient, Emergency, Outpatient, or Virtual."}
+  - name: src_billing_txn
+    layer: source
+    grain: One row per posted transaction.
+    description: Charges, payments, adjustments, and denials. Contains 7 planted charges with a NULL amount.
+    columns:
+      - {name: txn_id, role: NK, description: Transaction identifier.}
+      - {name: acct_id, description: Billing account.}
+      - {name: txn_type, description: "Charge, Payment, Adjustment, or Denial."}
+      - {name: post_date, description: Posting date.}
+      - {name: amount, description: "Dollars: charges positive, payments and adjustments negative, denials 0."}
+      - {name: proc_code, description: CPT-style service code on charges.}
+      - {name: work_rvu, description: Synthetic RVU-like work weight on professional charges.}
+      - {name: prov_id, description: Billing provider on charges.}
+      - {name: reason_code, description: Denial reason, or adjustment reason text.}
+      - {name: payer_id, description: Payer on payer payments and denials; NULL for patient payments.}
+
+  # ------------------------------------------------------------------ warehouse layer
+  - name: dim_date
+    layer: dimension
+    grain: One row per calendar day, 2023-01-01 to 2026-12-31.
+    description: Conformed calendar shared by every fact. Fiscal year starts July 1.
+    columns:
+      - {name: date_key, role: PK, description: "Smart key in yyyymmdd form."}
+      - {name: full_date, description: ISO date.}
+      - {name: year, description: Calendar year.}
+      - {name: quarter, description: Calendar quarter 1-4.}
+      - {name: year_quarter, description: "Label such as 2025-Q3."}
+      - {name: month, description: Month number.}
+      - {name: month_name, description: Month name.}
+      - {name: year_month, description: "Label such as 2025-07."}
+      - {name: day_of_month, description: Day of month.}
+      - {name: day_of_week, description: 0 = Sunday through 6 = Saturday.}
+      - {name: day_name, description: Day name.}
+      - {name: is_weekend, description: 1 on Saturday and Sunday.}
+      - {name: week_start_date, description: Monday of the week.}
+      - {name: fiscal_year, description: Fiscal year (July-June), named for the year it ends.}
+  - name: dim_patient
+    layer: dimension
+    scd: Type 2
+    grain: One row per patient per version; a new version starts when coverage or region changes.
+    description: Conformed patient dimension with history. Facts join to the version valid on the event date. Key -1 is the unknown member.
+    lineage: src_patient_history (versions) + src_patient (stable attributes)
+    columns:
+      - {name: patient_key, role: PK, description: Surrogate key, one per version.}
+      - {name: patient_id, role: NK, description: Natural key, stable across versions. Use it to count people.}
+      - {name: version_number, description: 1 for the first version, then 2, 3...}
+      - {name: birth_date, description: Synthetic date of birth.}
+      - {name: sex, description: "F, M, X, or U for the unknown member."}
+      - {name: region_type, description: "Type 2 attribute: Urban, Suburban, or Rural."}
+      - {name: primary_payer_id, description: "Type 2 attribute: primary coverage during the version."}
+      - {name: financial_class, description: Financial class of primary_payer_id.}
+      - {name: change_reason, description: Why this version started.}
+      - {name: valid_from, description: First day the version is valid.}
+      - {name: valid_to, description: Last day the version is valid; 9999-12-31 if open.}
+      - {name: is_current, description: 1 on the open version.}
+  - name: dim_provider
+    layer: dimension
+    scd: Type 1
+    grain: One row per provider.
+    description: Conformed provider dimension. Key -1 is the unknown member, used for orphaned references and for transactions with no provider (payments).
+    lineage: src_provider
+    columns:
+      - {name: provider_key, role: PK, description: Surrogate key.}
+      - {name: provider_id, role: NK, description: Source provider id.}
+      - {name: provider_name, description: Invented display name.}
+      - {name: provider_type, description: Credential.}
+      - {name: specialty, description: Clinical specialty.}
+      - {name: home_department_id, description: Department the provider mainly works in.}
+      - {name: fte, description: Clinical FTE.}
+  - name: dim_department
+    layer: dimension
+    scd: Type 1
+    grain: One row per department.
+    description: Conformed department dimension covering clinics, the ED, and inpatient units. Key -1 is the unknown member.
+    lineage: src_department
+    columns:
+      - {name: department_key, role: PK, description: Surrogate key.}
+      - {name: department_id, role: NK, description: Source department id.}
+      - {name: department_name, description: Display name.}
+      - {name: specialty, description: Clinical specialty.}
+      - {name: care_setting, description: "Clinic, Emergency, or Inpatient Unit."}
+      - {name: campus_name, description: Location.}
+      - {name: staffed_beds, description: Staffed beds on inpatient units.}
+  - name: dim_payer
+    layer: dimension
+    scd: Type 1
+    grain: One row per payer plan.
+    description: Conformed payer dimension. Key -1 is the unknown member.
+    lineage: src_payer
+    columns:
+      - {name: payer_key, role: PK, description: Surrogate key.}
+      - {name: payer_id, role: NK, description: Source payer id.}
+      - {name: payer_name, description: Fictional plan name.}
+      - {name: financial_class, description: "Medicare, Medicaid, Commercial, or Self-Pay."}
+      - {name: is_government, description: 1 for Medicare and Medicaid.}
+  - name: dim_diagnosis
+    layer: dimension
+    scd: Type 1
+    grain: One row per ICD-10-CM code.
+    description: Diagnosis dimension used for primary-diagnosis analysis. Key -1 is the unknown member.
+    lineage: src_diagnosis_code
+    columns:
+      - {name: diagnosis_key, role: PK, description: Surrogate key.}
+      - {name: dx_code, role: NK, description: ICD-10-CM code.}
+      - {name: dx_name, description: Short description.}
+      - {name: dx_group, description: Body-system grouping.}
+      - {name: is_heart_failure, description: 1 for I50.x codes (readmission cohort flag).}
+  - name: fact_encounter
+    layer: fact
+    grain: One row per encounter (inpatient stay, ED visit, office visit, or virtual visit), after removing duplicates and invalid rows.
+    description: Core clinical activity fact used by readmissions, ED, census, diagnosis, and visit-mix reports.
+    lineage: src_encounter + src_encounter_dx (primary dx, counts) + src_order (counts)
+    columns:
+      - {name: encounter_key, role: PK, description: Surrogate key.}
+      - {name: encounter_id, role: DD, description: Source encounter id (degenerate dimension).}
+      - {name: patient_key, role: FK, references: dim_patient, description: Patient version valid on the start date.}
+      - {name: provider_key, role: FK, references: dim_provider, description: Attending or visit provider.}
+      - {name: department_key, role: FK, references: dim_department, description: Department or unit.}
+      - {name: payer_key, role: FK, references: dim_payer, description: Coverage on the encounter.}
+      - {name: primary_diagnosis_key, role: FK, references: dim_diagnosis, description: Sequence-1 diagnosis.}
+      - {name: start_date_key, role: FK, references: dim_date, description: Start date.}
+      - {name: end_date_key, role: FK, references: dim_date, description: End date; NULL while in house.}
+      - {name: encounter_type, description: "Inpatient, Emergency, Outpatient, or Virtual."}
+      - {name: care_modality, description: "in_person, video, or audio."}
+      - {name: admit_source, description: "Inpatient only: ED, Direct, or Elective."}
+      - {name: disposition, description: Discharge disposition.}
+      - {name: start_dttm, description: Start timestamp.}
+      - {name: end_dttm, description: End timestamp.}
+      - {name: los_hours, role: measure, description: Length of stay in hours.}
+      - {name: los_days, role: measure, description: Midnights crossed (inpatient length of stay).}
+      - {name: is_still_in_house, role: measure, description: 1 if not yet discharged at the end of the data.}
+      - {name: age_at_encounter, description: Age in whole years on the start date.}
+      - {name: from_ed_encounter_id, description: ED encounter that led to this inpatient stay.}
+      - {name: appointment_id, description: Appointment that produced this visit.}
+      - {name: diagnosis_count, role: measure, description: Number of coded diagnoses.}
+      - {name: order_count, role: measure, description: Non-cancelled orders.}
+      - {name: lab_order_count, role: measure, description: Non-cancelled lab orders.}
+      - {name: imaging_order_count, role: measure, description: Non-cancelled imaging orders.}
+  - name: fact_appointment
+    layer: fact
+    grain: One row per scheduled appointment, whatever its final status.
+    description: Access and no-show fact. Completed appointments link to the encounter they produced.
+    lineage: src_appointment
+    columns:
+      - {name: appointment_key, role: PK, description: Surrogate key.}
+      - {name: appointment_id, role: DD, description: Source appointment id.}
+      - {name: patient_key, role: FK, references: dim_patient, description: Patient version valid on the appointment date.}
+      - {name: provider_key, role: FK, references: dim_provider, description: Scheduled provider (-1 if the source id is unknown).}
+      - {name: department_key, role: FK, references: dim_department, description: Clinic.}
+      - {name: payer_key, role: FK, references: dim_payer, description: Patient's primary coverage on the appointment date.}
+      - {name: appt_date_key, role: FK, references: dim_date, description: Appointment date.}
+      - {name: booked_date_key, role: FK, references: dim_date, description: Booking date.}
+      - {name: encounter_key, role: FK, references: fact_encounter, description: Resulting encounter for completed visits.}
+      - {name: appt_dttm, description: Scheduled start.}
+      - {name: booked_dttm, description: When it was booked.}
+      - {name: lead_days, role: measure, description: Days from booking to appointment.}
+      - {name: visit_type, description: New or Return.}
+      - {name: care_modality, description: "in_person, video, or audio."}
+      - {name: appt_status, description: "Completed, No Show, or Cancelled."}
+      - {name: is_completed, role: measure, description: 1 if completed.}
+      - {name: is_no_show, role: measure, description: 1 if the patient did not arrive.}
+      - {name: is_cancelled, role: measure, description: 1 if cancelled ahead of time.}
+  - name: fact_billing_txn
+    layer: fact
+    grain: One row per posted billing transaction (charge, payment, adjustment, or denial) on a hospital billing account.
+    description: Revenue-cycle fact used for denials, A/R aging, and productivity. Sum amount by account for the balance.
+    lineage: src_billing_txn + src_billing_account + src_denial_reason
+    columns:
+      - {name: billing_txn_key, role: PK, description: Surrogate key.}
+      - {name: txn_id, role: DD, description: Source transaction id.}
+      - {name: account_id, role: DD, description: Billing account id (degenerate dimension).}
+      - {name: encounter_key, role: FK, references: fact_encounter, description: Encounter billed on the account.}
+      - {name: patient_key, role: FK, references: dim_patient, description: Patient version from the encounter.}
+      - {name: account_payer_key, role: FK, references: dim_payer, description: Primary payer on the account.}
+      - {name: provider_key, role: FK, references: dim_provider, description: Billing provider on charges; -1 when not applicable.}
+      - {name: department_key, role: FK, references: dim_department, description: Department of the encounter.}
+      - {name: service_date_key, role: FK, references: dim_date, description: Visit or discharge date.}
+      - {name: post_date_key, role: FK, references: dim_date, description: Posting date.}
+      - {name: account_class, description: "Inpatient, Emergency, Outpatient, or Virtual."}
+      - {name: txn_type, description: "Charge, Payment, Adjustment, or Denial."}
+      - {name: proc_code, description: CPT-style service code on charges.}
+      - {name: work_rvu, role: measure, description: Synthetic RVU-like work weight.}
+      - {name: amount, role: measure, description: "Dollars: charges +, payments and adjustments -, denials 0."}
+      - {name: is_patient_payment, role: measure, description: 1 for payments made by the patient.}
+      - {name: denial_reason_code, description: Denial reason code on denials.}
+      - {name: denial_reason_name, description: Denial reason on denials.}
+      - {name: denial_reason_group, description: Root-cause area on denials.}
+      - {name: adjustment_reason, description: "Adjustment reason (contractual, bad debt, self-pay discount, denial write-off)."}
+  - name: etl_load_audit
+    layer: control
+    grain: One row per ETL step per run.
+    description: Load audit trail. Each run appends rows; rows_loaded + rows_rejected must equal source_rows.
+    columns:
+      - {name: run_id, description: Run identifier (timestamp + random suffix).}
+      - {name: step_order, description: Order the step ran in.}
+      - {name: step_name, description: Step label from the SQL file header.}
+      - {name: target_table, description: Table the step builds.}
+      - {name: source_table, description: Main source table.}
+      - {name: source_rows, role: measure, description: Rows in the source table.}
+      - {name: rows_loaded, role: measure, description: Rows in the target (excluding the unknown member).}
+      - {name: rows_rejected, role: measure, description: Source rows logged as Rejected.}
+      - {name: started_at, description: Step start time.}
+      - {name: finished_at, description: Step end time.}
+      - {name: duration_ms, role: measure, description: Step duration in milliseconds.}
+      - {name: status, description: OK or MISMATCH.}
+  - name: etl_dq_exception
+    layer: control
+    grain: One row per data-quality exception found during the load.
+    description: Quarantine log of rejected or defaulted source rows.
+    columns:
+      - {name: source_table, description: Source table of the row.}
+      - {name: source_id, description: Identifier of the offending row.}
+      - {name: rule_name, description: Rule that caught it.}
+      - {name: action_taken, description: Rejected or Defaulted to unknown member.}
+      - {name: detail, description: Short explanation.}

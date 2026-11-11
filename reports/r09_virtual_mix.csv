@@ -1,0 +1,25 @@
+department_name,half_year,completed_visits,in_person_pct,video_pct,audio_pct,virtual_pct
+Behavioral Health Clinic,2024-H1,325,49.2,46.5,4.3,50.8
+Behavioral Health Clinic,2024-H2,330,47.9,47.9,4.2,52.1
+Behavioral Health Clinic,2025-H1,275,47.3,47.6,5.1,52.7
+Behavioral Health Clinic,2025-H2,290,45.2,50.3,4.5,54.8
+Diabetes & Endocrine Clinic,2024-H1,314,81.2,13.4,5.4,18.8
+Diabetes & Endocrine Clinic,2024-H2,304,82.2,13.5,4.3,17.8
+Diabetes & Endocrine Clinic,2025-H1,357,80.4,16.0,3.6,19.6
+Diabetes & Endocrine Clinic,2025-H2,343,80.5,13.7,5.8,19.5
+Harbor Point Primary Care,2024-H1,2136,79.8,15.8,4.4,20.2
+Harbor Point Primary Care,2024-H2,2220,78.6,16.6,4.7,21.4
+Harbor Point Primary Care,2025-H1,2126,78.6,16.3,5.1,21.4
+Harbor Point Primary Care,2025-H2,2121,77.4,17.8,4.8,22.6
+Heart & Vascular Clinic,2024-H1,733,86.6,8.3,5.0,13.4
+Heart & Vascular Clinic,2024-H2,670,86.3,9.6,4.2,13.7
+Heart & Vascular Clinic,2025-H1,675,88.3,8.0,3.7,11.7
+Heart & Vascular Clinic,2025-H2,687,85.9,8.0,6.1,14.1
+Lakeside Internal Medicine,2024-H1,1265,86.2,10.3,3.5,13.8
+Lakeside Internal Medicine,2024-H2,1320,83.6,11.5,4.9,16.4
+Lakeside Internal Medicine,2025-H1,1230,83.3,12.0,4.7,16.7
+Lakeside Internal Medicine,2025-H2,1320,85.0,10.4,4.6,15.0
+Maple Street Family Medicine,2024-H1,1601,80.7,15.6,3.7,19.3
+Maple Street Family Medicine,2024-H2,1650,79.8,15.6,4.7,20.2
+Maple Street Family Medicine,2025-H1,1573,79.0,16.1,5.0,21.0
+Maple Street Family Medicine,2025-H2,1597,80.2,15.0,4.9,19.8
