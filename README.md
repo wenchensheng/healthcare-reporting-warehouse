@@ -36,7 +36,9 @@ flowchart LR
 
 ### Star schema
 
-GitHub renders this diagram from `hrw/dictionary.py` output. The site has a larger [SVG version](docs/assets/erd.svg).
+GitHub renders this diagram from `hrw/dictionary.py` output; it is collapsed below to keep this page readable. The site has a larger [SVG version](docs/assets/erd.svg).
+<details>
+<summary><strong>Full star-schema ERD (Mermaid) — click to expand</strong></summary>
 
 ```mermaid
 erDiagram
@@ -136,6 +138,8 @@ erDiagram
         integer is_patient_payment
     }
 ```
+
+</details>
 
 | Table | Grain | Notes |
 |---|---|---|
