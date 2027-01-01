@@ -18,7 +18,7 @@ def connect(warehouse=WAREHOUSE_DB, source=SOURCE_DB) -> sqlite3.Connection:
 
 
 def header(sql: str, tag: str) -> str | None:
-    m = re.search(rf"^--\s*{tag}:\s*(.+)$", sql, re.M)
+    m = re.search(rf"^--\s*{tag}:\s*(.+)$", sql, re.MULTILINE)
     return m.group(1).strip() if m else None
 
 
@@ -49,10 +49,10 @@ def build_warehouse(warehouse=WAREHOUSE_DB, source=SOURCE_DB) -> list[dict]:
             "SELECT COUNT(*) FROM etl_dq_exception WHERE source_table = ? AND action_taken = 'Rejected'", (src_table,)
         ).fetchone()[0] if src_rows is not None else 0
         status = "OK" if src_rows is None or src_rows == loaded + rejected else "MISMATCH"
-        row = dict(run_id=run_id, step_order=order, step_name=step, target_table=target, source_table=src_table,
-                   source_rows=src_rows, rows_loaded=loaded, rows_rejected=rejected,
-                   started_at=started.isoformat(timespec="seconds"), finished_at=datetime.now().isoformat(timespec="seconds"),
-                   duration_ms=ms, status=status)
+        row = {"run_id": run_id, "step_order": order, "step_name": step, "target_table": target, "source_table": src_table,
+               "source_rows": src_rows, "rows_loaded": loaded, "rows_rejected": rejected,
+               "started_at": started.isoformat(timespec="seconds"), "finished_at": datetime.now().isoformat(timespec="seconds"),
+               "duration_ms": ms, "status": status}
         con.execute(f"INSERT INTO etl_load_audit ({','.join(row)}) VALUES ({','.join('?' * len(row))})", tuple(row.values()))
         con.commit()
         audit.append(row)
