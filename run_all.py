@@ -9,7 +9,7 @@ from __future__ import annotations
 import sys
 import time
 
-from hrw import generate, etl, reports, dictionary, site
+from hrw import dictionary, etl, generate, reports, site
 
 
 def main() -> int:

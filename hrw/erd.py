@@ -28,7 +28,6 @@ def shown_columns(t: dict) -> list[dict]:
 def svg_erd(dictionary: dict) -> str:
     tables = {t["name"]: t for t in dictionary["tables"]}
     boxes: dict[str, tuple[float, float, float, float, list[dict]]] = {}
-    gap = 40
     xs_dim = [30 + i * (W_DIM + 135) for i in range(3)]
     xs_fact = [10 + i * (W_FACT + 95) for i in range(3)]
     top_h = max(HEAD + ROW * len(shown_columns(tables[n])) + 26 for n in TOP)
@@ -46,7 +45,7 @@ def svg_erd(dictionary: dict) -> str:
 
     edges, parts = [], []
     for fname in FACTS:
-        fx, fy, fw, fh, cols = boxes[fname]
+        fx, fy, fw, _fh, cols = boxes[fname]
         for i, c in enumerate(cols):
             ref = c["references"]
             if not ref:

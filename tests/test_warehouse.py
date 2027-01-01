@@ -20,8 +20,8 @@ def test_load_audit_balances_every_step(built):
 
 def test_planted_defects_are_caught_exactly(built):
     con = sqlite3.connect(built["warehouse"])
-    got = dict(((t, r), n) for t, r, n in con.execute(
-        "SELECT source_table, rule_name, COUNT(*) FROM etl_dq_exception GROUP BY 1, 2"))
+    got = {(t, r): n for t, r, n in con.execute(
+        "SELECT source_table, rule_name, COUNT(*) FROM etl_dq_exception GROUP BY 1, 2")}
     assert got == {
         ("src_encounter", "duplicate_row"): 6,
         ("src_encounter", "end_before_start"): 4,

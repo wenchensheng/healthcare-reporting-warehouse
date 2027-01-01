@@ -1,5 +1,7 @@
 # Healthcare Reporting Warehouse
 
+[![CI](https://github.com/wenchensheng/healthcare-reporting-warehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/wenchensheng/healthcare-reporting-warehouse/actions/workflows/ci.yml)
+
 **A small hospital reporting warehouse built the way clinical reporting teams build them:** a normalized source layer, SQL ETL into a star schema, validation checks that run as tests, and 10 documented reports that health systems request every month.
 
 **Live site:** https://wenchensheng.github.io/healthcare-reporting-warehouse/ (searchable data dictionary, ERD, and report gallery; works on a phone)
@@ -235,10 +237,13 @@ Tests and the browser check:
 
 ```bash
 pip install -r requirements-dev.txt
+ruff check hrw tests scripts run_all.py    # lint
 pytest                                     # 21 tests: validations, defects, reports, dictionary, banned-term scan
 python -m playwright install chromium      # or pass --chrome /path/to/chrome below
 python scripts/screenshot.py               # desktop + phone: no JS errors, search works, saves images/
 ```
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs ruff and pytest on Python 3.10–3.13 for every push and pull request.
 
 To publish the site, enable GitHub Pages on the `main` branch with the `/docs` folder. It uses relative paths and has no build step.
 
@@ -267,6 +272,8 @@ healthcare-reporting-warehouse/
 ├── tests/                        # pytest: warehouse, reports, dictionary, banned-term scan
 ├── data/                         # source.db + warehouse.db (built locally, git-ignored)
 ├── requirements.txt / requirements-dev.txt
+├── pyproject.toml                # ruff config
+├── .github/workflows/ci.yml      # CI: ruff + pytest
 └── LICENSE
 ```
 

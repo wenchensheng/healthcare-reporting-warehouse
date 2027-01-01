@@ -18,7 +18,7 @@ VENDOR_TABLE_NAMES = [r"PAT_ENC", r"CLARITY_", r"HSP_", r"F_SCHED_APPT", r"\bZC_
                       r"DurableKey", r"PatientDim", r"EncounterFact", r"VisitFact", r"ProviderDim", r"DepartmentDim", r"DateDim",
                       r"BillingTransactionFact", r"BillingAccountFact"]
 
-PATTERNS = [re.compile(p, re.I) for p in BANNED_ANY_CASE] + [re.compile(p) for p in BANNED_EXACT + VENDOR_TABLE_NAMES]
+PATTERNS = [re.compile(p, re.IGNORECASE) for p in BANNED_ANY_CASE] + [re.compile(p) for p in BANNED_EXACT + VENDOR_TABLE_NAMES]
 
 
 def text_files():

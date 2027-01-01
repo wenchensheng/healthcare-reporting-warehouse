@@ -56,8 +56,8 @@ def main() -> int:
                 ctx = browser.new_context(viewport=vp, device_scale_factor=2 if vp_name == "phone" else 1,
                                           is_mobile=vp_name == "phone", has_touch=vp_name == "phone")
                 page = ctx.new_page()
-                page.on("pageerror", lambda e: errors.append(f"{vp_name} pageerror: {e}"))
-                page.on("console", lambda m: errors.append(f"{vp_name} console.{m.type}: {m.text}") if m.type == "error" else None)
+                page.on("pageerror", lambda e, name=vp_name: errors.append(f"{name} pageerror: {e}"))
+                page.on("console", lambda m, name=vp_name: errors.append(f"{name} console.{m.type}: {m.text}") if m.type == "error" else None)
                 page.goto(base + "#overview", wait_until="networkidle")
                 page.wait_for_selector("body[data-ready='1']", timeout=15000)
                 check(page.locator("#kpis .kpi").count() == 8, "overview shows 8 KPI tiles", failures)
